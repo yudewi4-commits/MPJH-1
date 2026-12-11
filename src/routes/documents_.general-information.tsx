@@ -1,12 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { GeneralPage } from "@/components/site/ContentPages";
-import { seo } from "@/components/site/seo";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/documents_/general-information")({
-  head: () =>
-    seo(
-      "Общая информация",
-      "Лицензия, договор управления и планы подготовки к отопительному периоду ООО «МПЖХ».",
-    ),
-  component: GeneralPage,
-});
+// Old address kept; all documents live on /documents.
+export const Route = createFileRoute("/documents_/general-information")({ beforeLoad: () => { throw redirect({ to: "/documents", search: { category: "general" }, statusCode: 301 }); } });

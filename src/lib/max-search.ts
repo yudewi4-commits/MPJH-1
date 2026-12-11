@@ -1,28 +1,9 @@
 export type HouseChat = { id: string; address: string };
 
-const STOP = new Set([
-  "г",
-  "город",
-  "волжский",
-  "ул",
-  "улица",
-  "д",
-  "дом",
-  "пр",
-  "пр-т",
-  "проспект",
-  "б-р",
-  "бульвар",
-  "мкр",
-]);
+const STOP = new Set(["г", "город", "волжский", "ул", "улица", "д", "дом", "пр", "пр-т", "проспект", "б-р", "бульвар", "мкр"]);
 
 export function normalize(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/ё/g, "е")
-    .replace(/[.,№"«»]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return s.toLowerCase().replace(/ё/g, "е").replace(/[.,№"«»]/g, " ").replace(/\s+/g, " ").trim();
 }
 
 function tokens(s: string): string[] {
@@ -52,18 +33,12 @@ export function searchChats(list: HouseChat[], query: string, limit = 8): HouseC
       const hit = t.find((w) => (isNum ? w === part : w.startsWith(part)));
       if (hit) score += isNum ? 3 : 1;
       else if (isNum && t.some((w) => w.startsWith(part))) score += 1;
-      else {
-        ok = false;
-        break;
-      }
+      else { ok = false; break; }
     }
     if (ok) scored.push({ item, score });
   }
   return scored
-    .sort(
-      (a, b) =>
-        b.score - a.score || a.item.address.localeCompare(b.item.address, "ru", { numeric: true }),
-    )
+    .sort((a, b) => b.score - a.score || a.item.address.localeCompare(b.item.address, "ru", { numeric: true }))
     .slice(0, limit)
     .map((s) => s.item);
 }

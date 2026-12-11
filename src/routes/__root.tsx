@@ -16,6 +16,8 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { BottomNav } from "@/components/site/BottomNav";
 import { Button } from "@/components/ui/button";
+import { CookieBanner } from "@/components/site/CookieBanner";
+import { consentDefaultsScript } from "@/lib/consent-defaults";
 
 function NotFoundComponent() {
   return (
@@ -86,29 +88,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ООО «МПЖХ» — управляющая компания, Волжский" },
-      {
-        name: "description",
-        content:
-          "Официальный сайт управляющей компании ООО «МПЖХ»: информация и сервисы для жителей Волжского.",
-      },
+      { name: "description", content: "Официальный сайт управляющей компании ООО «МПЖХ»: информация и сервисы для жителей Волжского." },
       { property: "og:title", content: "ООО «МПЖХ» — Волжский" },
-      {
-        property: "og:description",
-        content: "Сервисы для жителей: показания, домовые чаты, документы и контакты.",
-      },
+      { property: "og:description", content: "Сервисы для жителей: показания, домовые чаты, документы и контакты." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{ children: consentDefaultsScript }],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap",
-      },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -137,11 +130,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <SiteHeader />
-      <main id="main">
-        <Outlet />
-      </main>
+      <main id="main" className="min-h-[calc(100svh-4rem)]"><Outlet /></main>
       <SiteFooter />
       <BottomNav />
+      <CookieBanner />
     </QueryClientProvider>
   );
 }

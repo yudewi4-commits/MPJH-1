@@ -8,10 +8,6 @@ export function seo(title: string, description: string, extra: { image?: string 
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ];
-  if (extra.image)
-    meta.push(
-      { property: "og:image", content: extra.image },
-      { name: "twitter:image", content: extra.image },
-    );
+  if (extra.image) meta.push({ property: "og:image", content: extra.image }, { name: "twitter:image", content: extra.image });
   return { meta };
 }
